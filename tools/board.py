@@ -5,11 +5,11 @@ U='https://yukitchy.github.io/mina-task-cockpit-sp-01/'
 M={int(k):v for k,v in json.load(open('shots/m.json')).items()}
 og=Image.new('RGB',(1200,630),'#F3F1EC');dr=ImageDraw.Draw(og)
 F=lambda z:__import__('PIL.ImageFont',fromlist=['x']).truetype('/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc',z)
-dr.text((40,34),'タスクコックピット スマホ配置 5案',font=F(46),fill='#151413');dr.text((40,98),'今  と  案1〜5（実データ259件・幅390px）',font=F(22),fill='#5F5A52')
+dr.text((40,34),'タスクコックピット スマホ配置 5案',font=F(46),fill='#151413');dr.text((40,98),'今の表示と5案（実データ259件・スマホ幅390px）',font=F(22),fill='#5F5A52')
 for i,n in enumerate(range(6)):
-  im=Image.open(f'shots/{n}-sp.png').convert('RGB');im=im.resize((182,round(im.height*182/im.width))).crop((0,0,182,440))
-  x=22+i*195;dr.rectangle((x-2,148,x+183,590),fill='#151413');og.paste(im,(x,150))
-  dr.text((x+4,596),'今' if n==0 else f'案{n}',font=F(22),fill='#2F7D32' if n else '#C81E1E')
+  im=Image.open(f'shots/{n}-sp.png').convert('RGB');im=im.resize((182,round(im.height*182/im.width))).crop((0,0,182,392))
+  x=22+i*195;dr.rectangle((x-2,148,x+183,543),fill='#151413');og.paste(im,(x,150))
+  dr.text((x+4,556),'今' if n==0 else f'案{n}',font=F(22),fill='#2F7D32' if n else '#C81E1E')
 og.save('shots/og.jpg',quality=85)
 for n in range(6):Image.open(f'shots/{n}-sp.png').convert('RGB').save(f'shots/{n}-sp.jpg',quality=82)
 A=[
