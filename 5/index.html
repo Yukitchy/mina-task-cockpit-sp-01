@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" href="../favicon.svg">
+<title>案5 判断待ちだけ大きく | タスクコックピット スマホ</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../core.css"><style>
+.it{background:#fff;border-bottom:1px solid var(--line)}
+.big{margin:8px;border:2px solid var(--ink);border-top:6px solid var(--c)}
+.big .sum{padding:12px 12px 0}.big .l1{display:flex;align-items:center;gap:8px;font-size:13px}.big .n{font:800 20px/1 Archivo}.big .who{color:var(--mute)}.big .tm{margin-left:auto;font:600 13px Archivo;color:var(--mute)}
+.big .tt{display:block;font:700 16px/1.5 "Noto Sans JP";margin:8px 0 2px}.big .ds{display:block;font-size:13px;color:var(--mute)}
+.big .go{display:flex;justify-content:space-between;align-items:center;padding:4px 12px 8px}.big .go .lk{background:var(--ink);color:#fff;padding:0 16px;margin-left:auto}.big .go .lk u{border-color:#fff}
+.mid .sum{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 8px;padding:10px 12px 0;align-items:start}.mid .tt{font:700 14px/1.4 "Noto Sans JP";display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mid .tm{font:600 13px Archivo;color:var(--mute)}.mid .sub{grid-column:2/4;font-size:12px;color:var(--mute)}
+.mid .go{display:flex;justify-content:flex-end;padding:0 12px;margin-top:-4px;min-height:8px}
+.sm .sum{display:grid;grid-template-columns:20px 48px minmax(0,1fr) 44px;gap:8px;align-items:center;min-height:44px;padding:0 12px}.sm .n{font:700 12px Archivo;color:var(--mute)}.sm .tt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}.sm .tm{font:600 12px Archivo;color:var(--mute);text-align:right}
+.big.op .ds{display:none}
+.gh.small{font-size:12px;color:var(--mute)}</style></head><body>
+<script src="../data.js"></script><script>window.V={cls:t=>t.st==='ask'||t.st==='fail'?'big':t.st==='done'?'sm':'mid',list:a=>{let h='',last='',k=0;a.forEach(t=>{if(t.st!==last){last=t.st;k=0;h+=`<h2 class="gh ${t.st==='done'?'small':''}" style="--c:var(--${t.st})"><span class="g">${ST[t.st].g}</span>${ST[t.st].l}<i>${C[t.st]}</i></h2>`}
+ if(t.st==='done'&&++k>30&&!window.SHOWALL){if(k===31)h+=`<button class="more">完了の残り ${C.done-30}件を表示</button>`;return}h+=wrap(t)});return h},
+row:t=>{const z=t.st==='ask'||t.st==='fail'?'big':t.st==='done'?'sm':'mid';
+ if(z==='big')return `<button class="sum" aria-expanded="false"><span class="l1"><span class="n tab">${E(no(t))}</span>${pill(t)}<span class="who">${E(t.who)}</span><span class="tm tab">${tm(t.at)}${t.end?` → ${tm(t.end)}`:''}</span></span><span class="tt">${E(t.title)}</span><span class="ds">${E(t.desc)}</span></button><div class="go">${chain(t)}${lnk(t)}</div>`.replace('class="sum"','class="sum" data-z="big"');
+ if(z==='mid')return `<button class="sum" aria-expanded="false">${g(t)}<span class="tt">${E(t.title)}</span><span class="tm tab">${tm(t.at)}</span><span class="sub">${E(no(t))}・${ST[t.st].s}・${E(t.who)}</span></button><div class="go">${lnk(t)}</div>`;
+ return `<button class="sum" aria-expanded="false">${g(t)}<span class="n tab">${E(no(t))}</span><span class="tt">${E(t.title)}</span><span class="tm tab">${tm(t.end)}</span></button>`}}</script><script src="../core.js"></script></body></html>
